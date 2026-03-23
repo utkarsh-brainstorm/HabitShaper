@@ -1,0 +1,7 @@
+{
+  "uuid": "productivity-tracker@heisenberg.local",
+  "name": "Daily Habits & Productivity Tracker",
+  "description": "Track daily habits with visual metrics",
+  "shell-version": ["48", "49"],
+  "version": 1
+}
