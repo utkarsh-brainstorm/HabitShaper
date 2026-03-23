@@ -174,14 +174,19 @@ class DataManager {
 
         // Add streaks to calculation
         for (const streak of this.streaks.streaks) {
+            // Don't let a streak affect days before it was created
+            const streakCreatedDate = new Date(streak.id).toISOString().split('T')[0];
+            if (streakCreatedDate > dateString) continue;
+
             const checked = this.getStreakStatus(streak.id, dateString);
             if (checked) {
                 sum += streak.score;
-            } else {
-                sum -= streak.score;
+            } else if (dateString < this.getDateString()) {
+                sum -= streak.score; // Only penalize past missed days
             }
+            // Today's unchecked streaks don't count yet (your fix from before)
             validCount++;
-        }
+    }
 
         if (validCount === 0) return 0;
         const avg = sum / validCount;
